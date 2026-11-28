@@ -1,0 +1,52 @@
+import type { Config } from 'jest';
+
+const config: Config = {
+  moduleFileExtensions: ['js', 'json', 'ts'],
+  rootDir: 'src',
+  testRegex: '.*chaos-engineering\\.spec\\.ts$',
+  transform: {
+    '^.+\\.(t|j)s$': [
+      'ts-jest',
+      {
+        tsconfig: {
+          strict: false,
+          strictPropertyInitialization: false,
+          skipLibCheck: true,
+        },
+      },
+    ],
+  },
+  transformIgnorePatterns: [
+    'node_modules/(?!(@scure|@otplib|@noble|otplib|p-retry|is-network-error|retry)/)',
+  ],
+  collectCoverageFrom: [
+    '**/*.(t|j)s',
+    'kyc/**/*.(t|j)s',
+  ],
+  coverageDirectory: '../coverage-chaos',
+  coverageReporters: ['text', 'lcov', 'html'],
+  coverageThreshold: {
+    global: {
+      branches: 50,
+      functions: 50,
+      lines: 50,
+      statements: 50,
+    },
+    './kyc/**': {
+      branches: 90,
+      functions: 90,
+      lines: 90,
+      statements: 90,
+    },
+  },
+  testEnvironment: 'node',
+  setupFiles: [
+    '<rootDir>/../test/setup-env.ts',
+    '<rootDir>/../test/setup-external-mocks.ts',
+  ],
+  testTimeout: 30000,
+  maxWorkers: 1,
+  forceExit: true,
+};
+
+export default config;

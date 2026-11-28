@@ -13,7 +13,7 @@ const traceExporter = otlpEndpoint
 const sdk = new NodeSDK({
   resource: new Resource({
     [SemanticResourceAttributes.SERVICE_NAME]:
-      process.env.OTEL_SERVICE_NAME || 'handsoff-api',
+      process.env.OTEL_SERVICE_NAME || 'gonin-gora-api',
   }),
   traceExporter,
   instrumentations: [
