@@ -57,7 +57,7 @@
     "@storybook/addon-a11y": "^8.6.18",
     "@storybook/addon-essentials": "^8.6.19",
     "@storybook/addon-interactions": "^8.6.19",
-    "@storybook/addon-links": "^8.6.18",
+    "@storybook/addon-links": "^10.6.8",
     "@storybook/blocks": "^8.6.18",
     "@storybook/nextjs": "^10.6.8",
     "@storybook/react": "^8.6.18",
