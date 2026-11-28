@@ -101,7 +101,7 @@ jobs:
           sudo mv stellar /usr/local/bin/
 
       - name: Download WASM artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: wasm-builds
           path: target/wasm32-unknown-unknown/release/
@@ -163,7 +163,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download deployment artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: deployed-contracts-testnet
           path: deployment-artifacts
